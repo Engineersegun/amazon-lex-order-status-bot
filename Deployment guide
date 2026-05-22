@@ -1,0 +1,73 @@
+Step 1: Open the Editor on GitHub
+Go to your repository: https://github.com/Engineersegun/amazon-lex-order-status-bot
+
+Click on the README.md file from the list.
+
+Click the Pencil icon (Edit this file) in the top-right corner.
+---
+
+## 🧭 Beginner Setup Guide (Step-by-Step)
+
+If you are a beginner looking to recreate this exact serverless backend pipeline, follow these simple steps to deploy it in your own AWS account.
+
+### Prerequisite
+* An active **AWS Account** with basic permissions to manage Lambda and Amazon Lex.
+
+---
+
+### Phase 1: Deploy the Backend (AWS Lambda)
+
+1. Open the **AWS Management Console** and navigate to **AWS Lambda**.
+2. Click the orange **Create function** button.
+3. Choose **Author from scratch** and fill in these settings:
+   * **Function name:** `LexOrderHandler`
+   * **Runtime:** Select `Python 3.12` (or your preferred Python 3.x version)
+   * **Architecture:** `x86_64`
+4. Click **Create function** at the bottom.
+5. In the **Code** tab, clear out the default script inside `lambda_function.py` and copy-paste this exact code:
+
+```python
+import json
+
+def lambda_handler(event, context):
+    print("Received event: " + json.dumps(event, indent=2))
+    
+    intent_name = event['sessionState']['intent']['name']
+    slots = event['sessionState']['intent']['slots']
+    
+    order_id = "Unknown"
+    if slots.get('OrderID') and slots['OrderID'].get('value'):
+        order_id = slots['OrderID']['value']['interpretedValue']
+    
+    if intent_name == 'CheckOrderStatus':
+        response_text = f"I found your order {order_id}. It is currently in transit and scheduled for delivery tomorrow."
+    else:
+        response_text = "I received your request, but I am currently optimizing handlers for this feature."
+        
+    return {
+        "sessionState": {
+            "dialogAction": {
+                "type": "Close"
+            },
+            "intent": {
+                "name": intent_name,
+                "slots": slots,
+                "state": "Fulfilled"
+            }
+        },
+        "messages": [
+            {
+                "contentType": "PlainText",
+                "content": response_text
+            }
+        ]
+    }
+Click the Deploy button right above the code terminal to save your changes.Phase 2: Create the AI Chatbot (Amazon Lex v2)Navigate to Amazon Lex in the AWS Console.Click Create bot and choose Create an empty bot.Name your bot CustomerSupportBot, choose Create a role with basic Amazon Lex permissions, select No for COPPA compliance, and click Next.Set your language to English (US), choose your preferred voice, and click Done.Step 3: Configure the Intent & SlotsUnder Intents, click Add intent $\rightarrow$ Add empty intent. Name it CheckOrderStatus.Scroll to Sample utterances and paste these examples (hitting enter after each):Where is my order?Track my packageCheck order statusScroll down to Slots and click Add slot:Name: OrderIDSlot type: AMAZON.AlphaNumericPrompts: What is your order ID?Click Save intent.Step 4: Hook the Bot to Your Lambda FunctionIn the left-hand menu, scroll down and click on Aliases under your bot settings.Click on TestBotAlias, then select English (US).Under the Source dropdown menu, select your Lambda function: LexOrderHandler. Set the version/alias to $LATEST, and click Save.Go back to your Intents page, click Build at the top right, and wait for the natural language processing model to compile.Phase 3: Test Your WorkflowClick the Test button at the top right to open the interactive simulator pane.Type: Where is my order?The bot will respond: What is your order ID?Type an alphanumeric ID: ADE123409The Lambda backend will process it and return the final tracked status: I found your order ADE123409. It is currently in transit and scheduled for delivery tomorrow.
+---
+
+### Step 3: Save and Commit
+1. Scroll to the top right of the editor page and click **Commit changes...**.
+2. Write a short message like `docs: add copy-paste beginner deployment guide`.
+3. Click the green **Commit changes** button.
+
+Now your project is perfectly structured. Beginners can read your architecture overview, check your configuration parameters, and scroll down to seamlessly copy-paste the step-by-step setup to build it themselves.
