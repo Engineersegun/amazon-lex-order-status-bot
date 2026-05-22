@@ -1,5 +1,9 @@
 # Serverless Order Status Chatbot using Amazon Lex v2 & AWS Lambda
 
+<img width="1366" height="768" alt="lex-test-success" src="https://github.com/user-attachments/assets/5599f67c-5854-4660-a3fc-70e5d692879b" />
+<img width="1366" height="768" alt="lex-fulfillment-hook" src="https://github.com/user-attachments/assets/7d691432-2f9f-48e5-a478-86fbb4a23935" />
+<img width="1366" height="768" alt="lex-test-pic png" src="https://github.com/user-attachments/assets/f588a98d-a3cc-4582-ba82-04619ec445e5" />
+
 An end-to-end serverless, conversational AI chatbot pipeline designed to automate customer support workflows. The system leverages **Amazon Lex v2** for Natural Language Understanding (NLU) and intent classification, passing extracted slot data securely to an **AWS Lambda** backend for real-time fulfillment and tracking validation.
 
 ## 🚀 Architecture Overview
